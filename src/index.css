@@ -1,0 +1,154 @@
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 25px 35px 50px;
+}
+
+/* Grille des Pokémon */
+
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: 20px;
+  row-gap: 70px;
+}
+
+/* Carte */
+
+.pokemon-card {
+  width: 100%;
+}
+
+/* Image */
+
+.pokemon-image {
+  width: 100%;
+  height: 307px;
+
+  background-color: #f1f1f1;
+
+  border-radius: 7px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+.pokemon-image img {
+  width: 90%;
+  height: 90%;
+
+  object-fit: contain;
+}
+
+/* Numéro */
+
+.pokemon-id {
+  margin-top: 7px;
+  margin-left: 22px;
+
+  font-size: 18px;
+  color: #777;
+}
+
+/* Nom */
+
+.pokemon-card h2 {
+  margin: 20px 0 10px 22px;
+
+  font-size: 34px;
+  font-weight: 500;
+
+  color: #111;
+
+  line-height: 1;
+}
+
+/* Types */
+
+.pokemon-types {
+  display: flex;
+  gap: 4px;
+
+  margin-left: 22px;
+}
+
+/* Badge général */
+
+.type {
+  display: inline-flex;
+
+  justify-content: center;
+  align-items: center;
+
+  min-width: 110px;
+  height: 27px;
+
+  padding: 0 12px;
+
+  border-radius: 5px;
+
+  color: white;
+
+  font-size: 16px;
+}
+
+/* Fire */
+
+.type-fire {
+  background-color: #ff7525;
+}
+
+/* Water */
+
+.type-water {
+  background-color: #4295c9;
+}
+
+/* Bug */
+
+.type-bug {
+  background-color: #70a33d;
+}
+
+/* Flying */
+
+.type-flying {
+  background-color: #43bce2;
+  color: #333;
+}
+
+
+/* Responsive tablette */
+
+@media (max-width: 1000px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+/* Responsive téléphone */
+
+@media (max-width: 600px) {
+
+  .container {
+    padding: 20px;
+  }
+
+  .pokemon-grid {
+    grid-template-columns: 1fr;
+    row-gap: 50px;
+  }
+
+  .pokemon-image {
+    height: 300px;
+  }
+
+  .pokemon-card h2 {
+    font-size: 30px;
+  }
+}
