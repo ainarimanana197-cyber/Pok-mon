@@ -7,8 +7,8 @@ const listAPI = 'https://pokeapi.co/api/v2/pokemon?limit=10';
 function getPokemonList() {
   return fetch(listAPI)
     .then((response) => response.json())
-    .then((data) => data.results);
-    .catch((error) => cosonle.error(error));
+    .then((data) => data.results)
+    .catch((error) => console.error(error));
 }
 
 async function getPokemonListAsync() {
@@ -22,7 +22,6 @@ async function getPokemonListAsync() {
 }
 
 function App() {
-  getPokemonList();
   const [pokemonList, setPokemonList] = useState([]);
 
   useEffect(() => {
@@ -47,4 +46,4 @@ function App() {
   );
 }
 
-export default App; 
+export default App;
