@@ -2,44 +2,44 @@ import { useState, useEffect } from 'react';
 import PokémonCard from './PokémonCard';
 import './App.css';
 
+const listAPI = 'https://pokeapi.co/api/v2/pokemon?limit=10';
+
+function getPokemonList() {
+  return fetch(listAPI)
+    .then((response) => response.json())
+    .then((data) => data.results);
+    .catch((error) => cosonle.error(error));
+}
+
+async function getPokemonListAsync() {
+  try {
+    const response = await fetch(listAPI);
+    const data = await response.json();
+    return data.results;
+  } catch (error) {
+    console.error(error);
+  }
+}
 
 function App() {
-  const [pokemons, setPokemons] = useState([]);
-  const [loading, setLoading] = useState(true);
+  getPokemonList();
+  const [pokemonList, setPokemonList] = useState([]);
 
   useEffect(() => {
-    async function fetchPokemons() {
-      const promises = [];
-
-      for (let id = 1; id <= 100; id++) {
-        promises.push(
-          fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then((res) => res.json())
-        );
-      }
-
-      const results = await Promise.all(promises);
-      setPokemons(results);
-      setLoading(false);
-    }
-
-    fetchPokemons();
+    getPokemonListAsync().then((data) => setPokemonList(data));
   }, []);
 
-  if (loading) {
-    return <p>Loading Pokédex...</p>;
-  }
-
   return (
-    <div className="app">
-      <h1>Pokédex</h1>
-      <div className="pokemon-grid">
-        {pokemons.map((pokemon) => (
+    <div className="App">
+      <h1>Pokémon List</h1>
+      <div className="pokemon-list">
+        {pokemonList.map((pokemon) => (
           <PokémonCard
-            key={pokemon.id}
+            key={pokemon.name}
             name={pokemon.name}
-            image={pokemon.sprites.front_default}
-            number={pokemon.id}
-            types={pokemon.types.map((t) => t.type.name)}
+            image={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${pokemon.url.split('/')[6]}.png`}
+            number={pokemon.url.split('/')[6]}
+            types={['normal']} // Placeholder for types, as the API doesn't provide them in this endpoint
           />
         ))}
       </div>
@@ -47,4 +47,4 @@ function App() {
   );
 }
 
-export default App;
+export default App; 
